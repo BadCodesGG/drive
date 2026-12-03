@@ -3,7 +3,7 @@
 // channel "chrome"), on a desktop and a phone viewport: the miniature draws, Drive enters the drive world and hides
 // the title, the car moves (held throttle on the keyboard, the pad's automatic throttle on the phone), and Esc returns to
 // the miniature, with no page error or console warning except R3F's one THREE.Clock deprecation
-// (R3F 9.8 constructs a THREE.Clock, which three 0.186 deprecates). Drives in Low poly: rendering
+// (R3F 9.8 constructs a THREE.Clock, which three 0.187 deprecates). Drives in Low poly: rendering
 // Detailed under SwiftShader on a hosted runner costs minutes. Screenshots go to OUT_DIR.
 import { spawn } from "node:child_process";
 import { mkdirSync, readdirSync } from "node:fs";

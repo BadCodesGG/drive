@@ -52,7 +52,7 @@ tools/build-models.mjs     Generates every model in code (see below).
 scripts/smoke.mjs          The browser smoke test.
 ```
 
-**Rendering.** React Three Fiber on three.js r186, with one render path: a single `useFrame` at priority 1 steps the engine and draws its scene. The engine is imperative and lives outside React; React reads its low-frequency state and hands it the HUD's elements, which it writes straight to every frame, so a drive does not re-render the page. three and R3F are a lazy chunk, requested only once WebGL 2 is confirmed.
+**Rendering.** React Three Fiber on three.js r187, with one render path: a single `useFrame` at priority 1 steps the engine and draws its scene. The engine is imperative and lives outside React; React reads its low-frequency state and hands it the HUD's elements, which it writes straight to every frame, so a drive does not re-render the page. three and R3F are a lazy chunk, requested only once WebGL 2 is confirmed.
 
 **Track data.** Each circuit is one JSON chunk, fetched only for the circuit on screen. A chunk holds the traced centreline, an elevation profile, the pit lane, the sector marks and landmarks, the mood (sky, sun, fog), and a ground layer: a survey height grid, a ring of skyline heights, and the OpenStreetMap woods, grass, water, buildings, roads and mapped trees around the track.
 
@@ -62,14 +62,14 @@ scripts/smoke.mjs          The browser smoke test.
 
 ## Things to know
 
-- **`<Canvas flat>`, never `<Canvas shadows>`.** Without `flat`, R3F applies ACES tone mapping and recolours every circuit's mood. `shadows` selects a soft shadow map that three 0.186 replaces with a console warning, so the engine switches shadows on itself, every frame, with the default map.
+- **`<Canvas flat>`, never `<Canvas shadows>`.** Without `flat`, R3F applies ACES tone mapping and recolours every circuit's mood. `shadows` selects a soft shadow map that three 0.187 replaces with a console warning, so the engine switches shadows on itself, every frame, with the default map.
 - **WebGL 2 only.** three dropped WebGL 1 in r163. The probe accepts only a `webgl2` context; widening it makes a WebGL-1-only browser download three and then fail. Without WebGL 2 the page says so instead.
 - **The `hero-*` localStorage keys must not be renamed or reformatted** (`hero-track`, `hero-car`, `hero-look`, `hero-camera`, `hero-steer`, `hero-best-lap-v3:<track>:<car>`). Settings and best laps saved in people's browsers depend on them. The models directory, `/hero/models/`, is named once, by `HERO_MODEL_DIR` in `engine/detailed.ts`.
-- **One console warning is expected.** R3F 9.8 constructs a `THREE.Clock`, which three 0.186 deprecates. The smoke test allows exactly that and fails on any other warning or error.
+- **One console warning is expected.** R3F 9.8 constructs a `THREE.Clock`, which three 0.187 deprecates. The smoke test allows exactly that and fails on any other warning or error.
 
 ## Running it
 
-Node 22 or 24.
+Node 22 (22.13 or later) or Node 24.
 
 `package.json` `overrides` force `minimatch` ^11.0.8 under `@typescript-eslint/typescript-estree` (the lint parser) to clear GHSA-g3hv-75wg-m249 (minimatch >=7.0.0 <11.0.1). The parent declares an older major and only calls the named `minimatch()` export, which 11 keeps. Drop the override once it declares a fixed range (`npm view @typescript-eslint/typescript-estree dependencies`), then rerun `npm audit`.
 
