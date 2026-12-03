@@ -1,18 +1,25 @@
 import type { Metadata, Viewport } from "next";
 import { hankenGrotesk, manrope } from "@/app/fonts";
-import { SITE_DESCRIPTION as description, SITE_TITLE as title, SITE_URL, jsonLd, serializeJsonLd } from "@/lib/site";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL, jsonLd, serializeJsonLd } from "@/lib/site";
 import "./globals.css";
 
 const ogImage = { url: "/og.jpg", width: 1200, height: 630, alt: "The Spa-Francorchamps miniature, ready to drive" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title,
-  description,
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
   alternates: { canonical: "/" },
   // The idle miniature at Spa with the app's name over it (public/og.jpg).
-  openGraph: { type: "website", siteName: "Drive", title, description, url: "/", images: [ogImage] },
-  twitter: { card: "summary_large_image", title, description, images: [ogImage.url] },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: "/",
+    images: [ogImage],
+  },
+  twitter: { card: "summary_large_image", title: SITE_TITLE, description: SITE_DESCRIPTION, images: [ogImage.url] },
 };
 
 export const viewport: Viewport = {

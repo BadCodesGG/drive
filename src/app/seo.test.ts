@@ -1,7 +1,7 @@
 import { readdirSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { SITE_URL, jsonLd, serializeJsonLd } from "@/lib/site";
+import { SITE_DESCRIPTION, SITE_URL, jsonLd, serializeJsonLd } from "@/lib/site";
 import robots from "./robots";
 import sitemap from "./sitemap";
 
@@ -21,7 +21,7 @@ describe("the sitemap", () => {
 
   it("lists every page route, once, as an absolute URL on the site", () => {
     const urls = entries.map((e) => e.url);
-    expect(urls.sort()).toEqual(pageRoutes().map((r) => new URL(r, SITE_URL).href).sort());
+    expect([...urls].sort()).toEqual(pageRoutes().map((r) => new URL(r, SITE_URL).href).sort());
     for (const u of urls) expect(u.startsWith(`${SITE_URL}/`)).toBe(true);
   });
 });
@@ -48,8 +48,11 @@ describe("the JSON-LD", () => {
       gamePlatform: "Web browser",
       author: { "@type": "Organization", name: "BadCodes", url: "https://badcodes.dev" },
     });
-    expect(jsonLd.description).toEqual(expect.any(String));
-    expect(jsonLd.description.length).toBeGreaterThan(0);
+  });
+
+  it("carries the same description as the page's meta description", () => {
+    expect(jsonLd.description).toBe(SITE_DESCRIPTION);
+    expect(SITE_DESCRIPTION.length).toBeGreaterThan(0);
   });
 
   it("serialises without a raw < so it cannot close its script tag", () => {
