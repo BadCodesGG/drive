@@ -65,7 +65,7 @@ scripts/smoke.mjs          The browser smoke test.
 - **`<Canvas flat>`, never `<Canvas shadows>`.** Without `flat`, R3F applies ACES tone mapping and recolours every circuit's mood. `shadows` selects a soft shadow map that three 0.187 replaces with a console warning, so the engine switches shadows on itself, every frame, with the default map.
 - **WebGL 2 only.** three dropped WebGL 1 in r163. The probe accepts only a `webgl2` context; widening it makes a WebGL-1-only browser download three and then fail. Without WebGL 2 the page says so instead.
 - **The `hero-*` localStorage keys must not be renamed or reformatted** (`hero-track`, `hero-car`, `hero-look`, `hero-camera`, `hero-steer`, `hero-best-lap-v3:<track>:<car>`). Settings and best laps saved in people's browsers depend on them. The models directory, `/hero/models/`, is named once, by `HERO_MODEL_DIR` in `engine/detailed.ts`.
-- **One console warning is expected.** R3F 9.8 constructs a `THREE.Clock`, which three 0.187 deprecates. The smoke test allows exactly that and fails on any other warning or error.
+- **Two console warnings are expected.** R3F 9.8 constructs a `THREE.Clock`, which three 0.187 deprecates. And Chrome 158, rendering on SwiftShader in the smoke test, notes "GPU stall due to ReadPixels" when it reads the canvas back; the page itself reads no pixels there. The smoke test allows exactly those two and fails on any other warning or error.
 
 ## Running it
 
