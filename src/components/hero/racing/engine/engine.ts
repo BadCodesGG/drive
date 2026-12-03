@@ -190,7 +190,7 @@ export interface RacingEngine {
 
 /**
  * Run every frame: shadows on, as PCFShadowMap. R3F re-applies its own
- * shadows=false config (disabled, and PCFSoftShadowMap, which 0.186 deprecates) whenever the Canvas
+ * shadows=false config (disabled, and PCFSoftShadowMap, which 0.187 deprecates) whenever the Canvas
  * re-renders, so setting this once at creation would not hold.
  */
 function shadowsOn(gl: THREE.WebGLRenderer) {
@@ -436,7 +436,7 @@ export function createRacingEngine(opts: EngineOptions): RacingEngine {
     const culled: THREE.Object3D[] = []; D.scene.traverse((o) => { if (o.frustumCulled) { culled.push(o); o.frustumCulled = false; } });
     const rt = new THREE.WebGLRenderTarget(64, 64), prev = R.getRenderTarget(), shadows = R.shadowMap.enabled;
     // As every frame does (shadowsOn): a Canvas re-render during loading has put R3F's own shadow type
-    // back, which three 0.186 no longer has.
+    // back, which three 0.187 no longer has.
     shadowsOn(R); R.compile(D.scene, D.camera);
     if (w.renderer === R) w.group.visible = w.horizon.visible = false;
     R.setRenderTarget(rt); R.render(D.scene, D.camera); R.setRenderTarget(prev);
