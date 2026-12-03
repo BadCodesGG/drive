@@ -15,9 +15,9 @@ describe("dependencies", () => {
   const pkg = JSON.parse(read(path.join(ROOT, "package.json")));
   const deps: Record<string, string> = { ...pkg.dependencies, ...pkg.devDependencies };
 
-  it("pins three 0.186.x, @types/three 0.186.x and @react-three/fiber 9.8.x", () => {
-    expect(deps.three).toMatch(/^[\^~]?0\.186\.\d+$/); // a caret on 0.x stays within 0.186
-    expect(deps["@types/three"]).toMatch(/^[\^~]?0\.186\.\d+$/);
+  it("pins three 0.187.x, @types/three 0.187.x and @react-three/fiber 9.8.x", () => {
+    expect(deps.three).toMatch(/^[\^~]?0\.187\.\d+$/); // a caret on 0.x stays within 0.187
+    expect(deps["@types/three"]).toMatch(/^[\^~]?0\.187\.\d+$/);
     expect(deps["@react-three/fiber"]).toMatch(/^~?9\.8\.\d+$/);
   });
 
