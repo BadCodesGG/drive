@@ -1,20 +1,25 @@
 import type { Metadata, Viewport } from "next";
 import { hankenGrotesk, manrope } from "@/app/fonts";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL, jsonLd, serializeJsonLd } from "@/lib/site";
 import "./globals.css";
 
-const title = "Drive · Spa, Sebring and Fuji in a GT3 or F1";
 const ogImage = { url: "/og.jpg", width: 1200, height: 630, alt: "The Spa-Francorchamps miniature, ready to drive" };
-const description =
-  "Drive Spa, Sebring and Fuji at true scale in a GT3 car or an F1 car, in your browser. Chase or cockpit camera, on a keyboard or a touch screen.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://drive.badcodes.dev"),
-  title,
-  description,
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
   alternates: { canonical: "/" },
   // The idle miniature at Spa with the app's name over it (public/og.jpg).
-  openGraph: { type: "website", siteName: "Drive", title, description, url: "/", images: [ogImage] },
-  twitter: { card: "summary_large_image", title, description, images: [ogImage.url] },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: "/",
+    images: [ogImage],
+  },
+  twitter: { card: "summary_large_image", title: SITE_TITLE, description: SITE_DESCRIPTION, images: [ogImage.url] },
 };
 
 export const viewport: Viewport = {
@@ -25,7 +30,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${hankenGrotesk.variable} ${manrope.variable}`}>
-      <body>{children}</body>
+      <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
+        {children}
+      </body>
     </html>
   );
 }

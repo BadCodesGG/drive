@@ -27,7 +27,9 @@ There is no gamepad support. Reduced motion is respected: the idle miniature sta
 ## How it works
 
 ```
-src/app/                   The Next app: page, layout, the stage that mounts the game, fonts, styles.
+src/app/                   The Next app: page, layout, the stage that mounts the game, fonts, styles,
+                           robots.txt and sitemap.xml.
+src/lib/site.ts            The site URL, name, title and description, and the JSON-LD the layout prints.
 src/components/hero/
   scene-guard.tsx          The WebGL 2 probe and the error boundary, kept apart so the page can
                            check before it downloads three.
