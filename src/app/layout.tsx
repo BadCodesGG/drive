@@ -1,14 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { hankenGrotesk, manrope } from "@/app/fonts";
+import { SITE_DESCRIPTION as description, SITE_TITLE as title, SITE_URL, jsonLd, serializeJsonLd } from "@/lib/site";
 import "./globals.css";
 
-const title = "Drive · Spa, Sebring and Fuji in a GT3 or F1";
 const ogImage = { url: "/og.jpg", width: 1200, height: 630, alt: "The Spa-Francorchamps miniature, ready to drive" };
-const description =
-  "Drive Spa, Sebring and Fuji at true scale in a GT3 car or an F1 car, in your browser. Chase or cockpit camera, on a keyboard or a touch screen.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://drive.badcodes.dev"),
+  metadataBase: new URL(SITE_URL),
   title,
   description,
   alternates: { canonical: "/" },
@@ -25,7 +23,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${hankenGrotesk.variable} ${manrope.variable}`}>
-      <body>{children}</body>
+      <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
+        {children}
+      </body>
     </html>
   );
 }
