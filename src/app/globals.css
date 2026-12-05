@@ -85,16 +85,20 @@ body {
   }
 }
 
-/* The game while driving: the section fills the window exactly (it grows once, when Drive is
-   pressed, never during the dive), the title fades to a trace and leaves the drive world entirely,
-   and the scene layer drops the mask and opacity that keep the copy readable at rest. RacingHero
-   sets these attributes on the section; the copy's inert is set there too. */
+/* While driving the page is the drive alone: the About copy and footer under the stage go, so the
+   page is one window tall, the scroll clamps to the top and the page cannot scroll. The canvas
+   resizes once as the drive starts (the stage grows to the window, a desktop scrollbar leaves). */
 html:has([data-hero-driving]) {
   overflow: hidden;
 }
 body:has([data-hero-driving]) [data-home-copy] {
   display: none;
 }
+
+/* The game while driving: the section fills the window exactly (it grows once, when Drive is
+   pressed, never during the dive), the title fades to a trace and leaves the drive world entirely,
+   and the scene layer drops the mask and opacity that keep the copy readable at rest. RacingHero
+   sets these attributes on the section; the copy's inert is set there too. */
 [data-hero-driving] {
   height: 100vh;
   height: 100dvh;

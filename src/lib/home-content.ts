@@ -22,7 +22,7 @@ export const HOW_IT_WORKS: { title: string; body: string }[] = [
   {
     title: "Pick a circuit and a car",
     // ui/controls.tsx pickers; engine/mini.ts (idle miniature and autopilot); engine/cars.ts power,
-    // brakeMax and aero.
+    // aero and brakeMax (the hardest deceleration each car can brake at).
     body:
       "Choose Spa, Sebring or Fuji, then the GT3 car or the F1 car. Until you drive, the page shows " +
       "the whole lap as a miniature with a car running it. The F1 car has nearly four times the power " +
@@ -44,11 +44,12 @@ export const HOW_IT_WORKS: { title: string; body: string }[] = [
   },
   {
     title: "Drive on a phone",
-    // engine/pad.ts padKeys; ui/pad.tsx (Brake pedal, Touch and Tilt, View, Exit).
+    // engine/pad.ts padKeys; ui/pad.tsx (Brake pedal, Touch and Tilt when DeviceOrientationEvent
+    // exists, View, Exit); racing-hero.tsx shows the pad on any device without a fine hovering pointer.
     body:
-      "On a touch screen the throttle is automatic: hold the left or right half of the screen to steer, " +
-      "and hold both halves or the Brake pedal to slow down. On a phone with motion sensors you can " +
-      "switch from Touch to Tilt and steer by tilting it.",
+      "On a phone or tablet the throttle is automatic: hold the left or right half of the screen to " +
+      "steer, and hold both halves or the Brake pedal to slow down. Where the browser reports the " +
+      "phone's tilt, you can switch from Touch to Tilt and steer by tilting it.",
   },
   {
     title: "Chase your best lap",

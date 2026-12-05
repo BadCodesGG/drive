@@ -5,10 +5,10 @@ const H2 = "font-display text-2xl font-black tracking-tight text-ink md:text-3xl
 const LINK = "inline-block py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-ink underline decoration-dotted underline-offset-2 hover:decoration-solid focus-visible:outline-2 focus-visible:outline-accent";
 
 /**
- * The About, How it works and FAQ copy under the stage, server-rendered so
- * crawlers and readers without JavaScript get the same text. Outside the stage section, so the
- * game's fade and inert never touch it; while a drive is under way globals.css hides it
- * (data-home-copy) and locks the page, since the drive fills the window on its own.
+ * The About, How it works and FAQ copy under the stage, server-rendered so crawlers and readers
+ * without JavaScript get the same text. Outside the stage section, so the game's fade and inert
+ * never touch it; while a drive is under way globals.css hides it (data-home-copy) and locks the
+ * page, since the drive fills the window on its own.
  */
 export function HomeCopy() {
   return (
@@ -18,8 +18,8 @@ export function HomeCopy() {
           <h2 id="about" className={H2}>
             About Drive
           </h2>
-          {ABOUT.map((p) => (
-            <p key={p.slice(0, 32)}>{p}</p>
+          {ABOUT.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
           ))}
         </section>
 
