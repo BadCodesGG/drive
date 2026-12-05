@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { hankenGrotesk, manrope } from "@/app/fonts";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL, jsonLd, serializeJsonLd } from "@/lib/site";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const ogImage = { url: "/og.jpg", width: 1200, height: 630, alt: "The Spa-Francorchamps miniature, ready to drive" };
@@ -31,7 +31,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${hankenGrotesk.variable} ${manrope.variable}`}>
       <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
         {children}
       </body>
     </html>

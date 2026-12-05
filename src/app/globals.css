@@ -56,13 +56,12 @@
   box-sizing: border-box;
 }
 
-/* The game is the whole page: nothing scrolls, and a phone's pull-to-refresh never fires mid-drive. */
+/* At rest the page scrolls to the About and FAQ copy under the stage; a phone's pull-to-refresh
+   never fires. While driving the page is the drive alone: the copy goes and the page cannot scroll. */
 html,
 body {
-  height: 100%;
   margin: 0;
   padding: 0;
-  overflow: hidden;
   overscroll-behavior: none;
   background: var(--bg);
   color: var(--ink);
@@ -90,6 +89,12 @@ body {
    pressed, never during the dive), the title fades to a trace and leaves the drive world entirely,
    and the scene layer drops the mask and opacity that keep the copy readable at rest. RacingHero
    sets these attributes on the section; the copy's inert is set there too. */
+html:has([data-hero-driving]) {
+  overflow: hidden;
+}
+body:has([data-hero-driving]) [data-home-copy] {
+  display: none;
+}
 [data-hero-driving] {
   height: 100vh;
   height: 100dvh;

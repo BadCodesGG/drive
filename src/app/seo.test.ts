@@ -1,7 +1,8 @@
 import { readdirSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { SITE_DESCRIPTION, SITE_URL, jsonLd, serializeJsonLd } from "@/lib/site";
+import { jsonLdString } from "@/lib/seo-kit";
+import { SITE_DESCRIPTION, SITE_URL, gameJsonLd } from "@/lib/site";
 import robots from "./robots";
 import sitemap from "./sitemap";
 
@@ -26,37 +27,46 @@ describe("the sitemap", () => {
   });
 });
 
+const AI_BOTS = [
+  "GPTBot",
+  "OAI-SearchBot",
+  "ChatGPT-User",
+  "ClaudeBot",
+  "Claude-SearchBot",
+  "Claude-User",
+  "PerplexityBot",
+  "Perplexity-User",
+  "Google-Extended",
+  "Applebot-Extended",
+  "CCBot",
+];
+
 describe("robots", () => {
   const r = robots();
+  const groups = [r.rules].flat();
 
-  it("allows every crawler everywhere and points at the sitemap", () => {
-    expect(r.rules).toEqual({ userAgent: "*", allow: "/" });
+  it("edge 4: allows every crawler and all 11 AI crawlers, each group keeping the disallow list", () => {
+    expect(groups.map((g) => g.userAgent)).toEqual(["*", ...AI_BOTS]);
+    for (const g of groups) {
+      expect(g.allow).toBe("/");
+      expect(g.disallow).toEqual(["/indexnow/"]);
+    }
+  });
+
+  it("points at the sitemap", () => {
     expect(r.sitemap).toBe(`${SITE_URL}/sitemap.xml`);
   });
 });
 
 describe("the JSON-LD", () => {
-  it("describes the site as a browser racing game by BadCodes", () => {
-    expect(jsonLd).toMatchObject({
-      "@context": "https://schema.org",
-      "@type": "VideoGame",
-      name: "Drive",
-      url: `${SITE_URL}/`,
-      applicationCategory: "Game",
-      operatingSystem: "Any (web browser)",
-      genre: "Racing",
-      gamePlatform: "Web browser",
-      author: { "@type": "Organization", name: "BadCodes", url: "https://badcodes.dev" },
-    });
-  });
-
-  it("carries the same description as the page's meta description", () => {
-    expect(jsonLd.description).toBe(SITE_DESCRIPTION);
+  it("keeps the game a VideoGame, carrying the same description as the page's meta description", () => {
+    expect(gameJsonLd["@type"]).toBe("VideoGame");
+    expect(gameJsonLd.description).toBe(SITE_DESCRIPTION);
     expect(SITE_DESCRIPTION.length).toBeGreaterThan(0);
   });
 
   it("serialises without a raw < so it cannot close its script tag", () => {
-    const s = serializeJsonLd({ name: "</script><b>" });
+    const s = jsonLdString({ name: "</script><b>" });
     expect(s).not.toContain("<");
     expect(JSON.parse(s)).toEqual({ name: "</script><b>" });
   });

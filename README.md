@@ -28,8 +28,10 @@ There is no gamepad support. Reduced motion is respected: the idle miniature sta
 
 ```
 src/app/                   The Next app: page, layout, the stage that mounts the game, fonts, styles,
-                           robots.txt and sitemap.xml.
-src/lib/site.ts            The site URL, name, title and description, and the JSON-LD the layout prints.
+                           robots.txt, sitemap.xml, llms.txt, llms-full.txt and the IndexNow key route.
+src/lib/site.ts            The site URL, name, title and description, and the JSON-LD the home page prints.
+src/lib/home-content.ts    The About, How it works and FAQ copy under the stage, also the FAQPage and llms text.
+src/lib/seo-kit/           The shared badcodes.dev SEO kit, copied byte for byte from portfolio; edit it there.
 src/components/hero/
   scene-guard.tsx          The WebGL 2 probe and the error boundary, kept apart so the page can
                            check before it downloads three.

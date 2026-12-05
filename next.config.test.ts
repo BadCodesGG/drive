@@ -24,3 +24,10 @@ describe("security headers", () => {
     expect(ancestors).toEqual(["'self'", "https://badcodes.dev", "https://www.badcodes.dev"]);
   });
 });
+
+describe("rewrites", () => {
+  it("send only an IndexNow-shaped /<key>.txt to the key route", async () => {
+    const rewrites = await nextConfig.rewrites?.();
+    expect(rewrites).toEqual([{ source: "/:key([A-Za-z0-9-]{8,128}).txt", destination: "/indexnow/:key" }]);
+  });
+});

@@ -1,28 +1,35 @@
+import { faqPage, graph, siteNode, webApplication, type JsonLdNode } from "@/lib/seo-kit";
+import { FAQ } from "@/lib/home-content";
+
 /** The production origin, with no trailing slash. metadataBase, the sitemap, robots and the JSON-LD all read it. */
 export const SITE_URL = "https://drive.badcodes.dev";
 
 export const SITE_NAME = "Drive";
-export const SITE_AUTHOR = { name: "BadCodes", url: "https://badcodes.dev" };
 export const SITE_TITLE = "Drive · Spa, Sebring and Fuji in a GT3 or F1";
 export const SITE_DESCRIPTION =
   "Drive Spa, Sebring and Fuji at true scale in a GT3 car or an F1 car, in your browser. Chase or cockpit camera, on a keyboard or a touch screen.";
 
-/** schema.org data for the root layout: the site is a racing game that runs in the browser. */
-export const jsonLd = {
-  "@context": "https://schema.org",
+/**
+ * The game: a VideoGame (its type since the first release), built on the kit's app node so it sits
+ * in the drive.badcodes.dev WebSite and is authored by the badcodes.dev Person.
+ */
+export const gameJsonLd: JsonLdNode = {
+  ...webApplication({
+    url: SITE_URL,
+    name: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    applicationCategory: "Game",
+    operatingSystem: "Any (web browser)",
+    genre: "Racing",
+    gamePlatform: "Web browser",
+    image: `${SITE_URL}/og.jpg`,
+  }),
   "@type": "VideoGame",
-  name: SITE_NAME,
-  url: `${SITE_URL}/`,
-  description: SITE_DESCRIPTION,
-  // An organization: NOTICE treats BadCodes as a brand (its name, logo and wordmark).
-  author: { "@type": "Organization", ...SITE_AUTHOR },
-  applicationCategory: "Game",
-  operatingSystem: "Any (web browser)",
-  genre: "Racing",
-  gamePlatform: "Web browser",
 };
 
-/** JSON for a script tag: every < is escaped, so no value can close the tag early. */
-export function serializeJsonLd(data: unknown): string {
-  return JSON.stringify(data).replace(/</g, "\\u003c");
-}
+/**
+ * The home page's graph: the drive.badcodes.dev WebSite (part of badcodes.dev, authored by its
+ * Person; both ids are defined on badcodes.dev), the game in it, and the FAQ the page shows. Printed
+ * by the home page only, so no other route (the 404 included) carries the FAQ.
+ */
+export const homeJsonLd = graph(siteNode({ url: SITE_URL, name: SITE_NAME, description: SITE_DESCRIPTION }), gameJsonLd, faqPage(FAQ));
