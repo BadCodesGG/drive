@@ -9,7 +9,7 @@ import { useIsMobile, useMediaQuery } from "@/hooks/use-media-query";
 const RacingHero = dynamic(() => import("@/components/hero/racing/racing-hero"), { ssr: false });
 
 /**
- * The game's two layers (scene and controls) over a section that is the whole window. The game
+ * The game's two layers (scene and controls) over a section that is nearly the whole window. The game
  * treats the section as its stage: it tilts the miniature with the pointer over it, and while
  * driving it fades every other child (the title here) and makes it inert. There is no wait for
  * idle and no reduced-motion opt-in, because the game is what this page is for; under reduced
@@ -41,7 +41,9 @@ export function DriveStage({ children }: { children: ReactNode }) {
   const unavailable = webgl === false || failed;
 
   return (
-    <section className="relative isolate h-dvh overflow-hidden">
+    // At rest a little shorter than the window, so the About copy below peeks into view; a drive
+    // grows it to the full window (globals.css, [data-hero-driving]).
+    <section className="relative isolate h-[90dvh] overflow-hidden">
       {/* First in the DOM, so the title reads and tabs before the game's controls. */}
       {children}
       <div
