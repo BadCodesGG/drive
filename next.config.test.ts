@@ -18,10 +18,10 @@ describe("security headers", () => {
     expect(byKey["Content-Security-Policy"]).toMatch(/^frame-ancestors [^;]+$/);
   });
 
-  it("let only the page itself and the badcodes.dev portfolio frame it", async () => {
+  it("let only the page itself, the badcodes.dev portfolio and its subdomains frame it", async () => {
     const csp = (await catchAll())["Content-Security-Policy"] ?? "";
     const ancestors = csp.replace(/^frame-ancestors\s+/, "").trim().split(/\s+/).sort();
-    expect(ancestors).toEqual(["'self'", "https://badcodes.dev", "https://www.badcodes.dev"]);
+    expect(ancestors).toEqual(["'self'", "https://*.badcodes.dev", "https://badcodes.dev"]);
   });
 });
 

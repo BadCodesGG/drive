@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 /**
  * Sent on every route: no MIME sniffing, no full URLs to other sites (pinned rather than left to
- * each browser's default), and only the page itself and the badcodes.dev portfolio may frame it.
+ * each browser's default), and only the page itself, the badcodes.dev portfolio and its subdomains may frame it.
  * No X-Frame-Options goes with it: that header cannot name another origin, so SAMEORIGIN would
  * block the portfolio's embed in the very browsers that read it, and every browser that supports
  * frame-ancestors ignores it. Widening the list (previews, localhost) is a decision, not a fix.
@@ -10,7 +10,7 @@ import type { NextConfig } from "next";
 const SECURITY_HEADERS = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  { key: "Content-Security-Policy", value: "frame-ancestors 'self' https://badcodes.dev https://www.badcodes.dev" },
+  { key: "Content-Security-Policy", value: "frame-ancestors 'self' https://badcodes.dev https://*.badcodes.dev" },
 ];
 
 const nextConfig: NextConfig = {

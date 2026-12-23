@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { hankenGrotesk, manrope } from "@/app/fonts";
+import { KidsFrame } from "@/components/kids-frame";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${hankenGrotesk.variable} ${manrope.variable}`}>
       <body>
+        <KidsFrame />
         {children}
       </body>
     </html>
